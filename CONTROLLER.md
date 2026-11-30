@@ -63,7 +63,7 @@ BIN="$GW/bin/dot-gateway"
 ## Safety notes
 
 - `consumer-id` does NOT isolate the queue — all consumers share it.
-  The hook manages exactly five worker slots (`muse-discord-v1..v5`,
+  The hook manages exactly eight worker slots (`muse-discord-v1..v8`,
   expanded from three on 2026-11-30 — when traffic piles up, every
   slot piles onto the gateway)
   and hands each worker its slot in the wake payload. Claims serialize
