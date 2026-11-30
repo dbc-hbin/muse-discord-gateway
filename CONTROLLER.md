@@ -188,6 +188,15 @@ BIN="$GW/bin/dot-gateway"
   4. The envelope reply itself is one short pirate-voice thank-you line
      to <@sender_id> in the boost message's own channel, saying the card
      is up in 명예의 전당.
+  Card generation can outlast one 300s claim lease: renew
+  (`renew --lease-seconds 300`) before starting generation and again
+  before posting. A lapsed claim lets another worker pick the same
+  boost up and duplicate the whole flow (2026-11-30: three boosts at
+  once, claims churned between workers and duplicate cards had to be
+  deleted by hand). For the same reason, before posting your card,
+  glance at the hall-of-fame channel's latest messages: if a card for
+  this booster from this boost is already up, do not post a second
+  one — just send the thank-you reply.
   If generation or upload fails, still send the thank-you reply and note
   the failure in the execute summary. No channel-context fetch for
   boosts.
